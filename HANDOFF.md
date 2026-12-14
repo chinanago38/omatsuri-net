@@ -1,4 +1,5 @@
 # HANDOFF
+- 2026-12-14 GA4（G-E9GCKH3KJT）を全部の面に入れ、プライバシーの文を GA4 を使う形に直して公開した（tools/build.py も直した・IndexNow は送っていない・台帳237）。次：数字が届くかを GA4 で確かめる。
 - 2026-12-14 ファビコンをちんあなご（2匹）に統一（台帳238・favicon.ico と apple-touch-icon.png を追加）。次：Google の読み直し待ち。
 - 2026-11-29 全ページ共通のフッターの右端に、ちんあなごマーク（assets/chinanago-mark.webp・透明つき・白い細い縁・PC 80px／スマホ 64px・alt「ちんあなご編集部のマーク」）。運営の5面は写真なしのまま。
 - 2026-11-27 写真カードと「要点の箱・手順・よくある質問」の見た目を足し、Commons の自由ライセンスの写真を 2 面に割り当てた（tools/photos/picked.tsv）。次：面の追加と箱の追記は seo-system/tools/gh-grow.js。
