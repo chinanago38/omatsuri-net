@@ -294,6 +294,16 @@ def top_hero(body):
             f'<h1>次のお祭りは<br>いつ・どこで？</h1><p class="lead">全国のお祭りの日程と見どころを、主催者・自治体・観光協会の公式発表から集めています。</p>'
             f'<div class="stats">{st}</div><div class="cta"><a class="btn" href="/calendar/">お祭りカレンダー</a><a class="btn ghost" href="/matsuri/">お祭りガイド</a></div></div>{credit}</section>\n')
 
+def jd(d, dt):
+    # 日付の欄に年が書いてあれば足さない（「2027年2027年」を防ぐ・12/22）
+    return dt if re.match(r"20\d\d年", dt) else f"{d[:4]}年{dt}"
+
+def endd(d, dt):
+    # 「1月9日〜11日」「1月9日〜2月1日」の終わりの日
+    m = re.search(r"[〜～・]\s*(?:(\d{1,2})月)?(\d{1,2})日", dt)
+    if not m: return {}
+    return {"endDate": f"{d[:4]}-{int(m.group(1) or d[5:7]):02d}-{int(m.group(2)):02d}"}
+
 def next_events():
     f = os.path.join(ROOT, "tools", "content", "calendar.html")
     if not os.path.exists(f): return ""
@@ -321,12 +331,13 @@ def next_events():
         lab = ["次のお祭り", "その次", "その次の次"][i] if up else "最近のお祭り"
         vv = veh or "見どころは公式発表を確認"
         return (f'<a class="ev-card{" featured" if i == 0 and up else ""}" data-date="{d}" href="{esc(u)}"{"" if u.startswith("/") else " target=_blank rel=noopener"}>'
-                f'<span class="ev-next">{lab}</span><span class="ev-date">{esc(d[:4])}年{esc(dt)}</span>'
+                f'<span class="ev-next">{lab}</span><span class="ev-date">{esc(jd(d, dt))}</span>'
                 f'<strong>{esc(n)}</strong><small>{esc(pref)}・{esc(unit[:40])}</small><em>{esc(vv[:60])}</em></a>')
     cards = "".join(card(e, i) for i, e in enumerate(show))
-    ld = [{"@context": "https://schema.org", "@type": "Event", "name": n, "startDate": d,
+    ld = [{"@context": "https://schema.org", "@type": "Event", "name": n, "startDate": d, **endd(d, dt),
            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
            "location": {"@type": "Place", "name": n, "address": {"@type": "PostalAddress", "addressRegion": pref, "addressCountry": "JP"}},
+           "description": f"{jd(d, dt)}に{pref}で開かれる{n}。場所は{unit}。",
            "url": (DOMAIN + u) if u.startswith("/") else u}
           for d, dt, n, pref, unit, veh, u in (up[:3])]
     import json
