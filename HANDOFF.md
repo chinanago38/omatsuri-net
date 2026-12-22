@@ -1,4 +1,5 @@
 # HANDOFF
+- 2026-12-23 全ページに見えるパンくず（帯のすぐ下）と構造化データ（BreadcrumbList・WebPage、トップは WebSite・Organization）を入れた。印は class="pkz"・id="pkz-css"・id="pkz-ld"＝作り直しで消さない（build.js の最後で写す・push-files も写す）。道具と使い方：PC の D:/claudecode-work/pankuzu-1222/progress.md。次：なし。
 - 2026-12-22 お祭りガイドを10件→20件に（西宮十日えびす・太宰府鬼すべ・大崎八幡どんと祭・弘前雪燈籠・横手かまくら・十日町雪まつり・西大寺会陽・北野梅花祭・東大寺修二会・田縣神社豊年祭）。一覧・カレンダー・トップも更新。次：IndexNow送信と本番確認、各行事の2027年の公式発表（太宰府・東大寺の日程、横手の梵天、大崎八幡の規制図、十日町の時間）が出たら追記。
 - 2026-12-14 GA4（G-E9GCKH3KJT）を全部の面に入れ、プライバシーの文を GA4 を使う形に直して公開した（tools/build.py も直した・IndexNow は送っていない・台帳237）。次：数字が届くかを GA4 で確かめる。
 - 2026-12-14 ファビコンをちんあなご（2匹）に統一（台帳238・favicon.ico と apple-touch-icon.png を追加）。次：Google の読み直し待ち。
