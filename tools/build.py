@@ -207,7 +207,7 @@ def related_cards(url):
         b = open(f, encoding="utf-8").read().split("\n", 2)
         m = re.search(r"<h1>(.*?)</h1>", b[2], re.S)
         dm = re.search(r'content="([^"]*)"', b[1]); dtext = html.unescape(dm.group(1)) if dm else strip(b[1])
-        cards.append(f'<a class="card" href="{u}"><strong>{esc(strip(m.group(1)) if m else u)}</strong><small>{esc(dtext[:60])}…</small></a>')
+        cards.append(f'<a class="card" href="{u}"><strong>{esc(re.split(r"[（(]", strip(m.group(1)) if m else u)[0])}</strong></a>')
     if not cards: return ""
     return f'<h2>{SECTION_NAME[d][0]}のほかのページ</h2><div class="cards">{"".join(cards[:9])}</div>\n'
 
